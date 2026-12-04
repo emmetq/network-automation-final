@@ -1,0 +1,14 @@
+---
+- name: Back up running configurations
+  hosts: all
+  gather_facts: false
+  tasks:
+  - name: Save running configuration to startup
+    cisco.ios.ios_config:
+      save_when: modified
+  - name: Back up running configuration
+    cisco.ios.ios_config:
+      backup: true
+      backup_options:
+        dir_path: '{{ playbook_dir }}/../backups'
+        filename: '{{ inventory_hostname }}.cfg'
