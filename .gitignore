@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.vault_pass
+.env
+.anthropic_key
+.vscode/

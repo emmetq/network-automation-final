@@ -1,0 +1,110 @@
+---
+- name: Configure EIGRP
+  hosts: R1
+  gather_facts: false
+  tasks:
+  - name: Configure loopback 0
+    cisco.ios.ios_config:
+      parents: interface Loopback0
+      lines:
+      - description EIGRP loopback
+      - ip address 10.1.0.1 255.255.255.255
+  - name: Configure loopback 1
+    cisco.ios.ios_config:
+      parents: interface Loopback1
+      lines:
+      - description EIGRP loopback
+      - ip address 10.1.1.1 255.255.255.255
+  - name: Configure loopback 2
+    cisco.ios.ios_config:
+      parents: interface Loopback2
+      lines:
+      - description EIGRP loopback
+      - ip address 10.1.2.1 255.255.255.255
+  - name: Configure EIGRP AS 100
+    cisco.ios.ios_config:
+      parents: router eigrp 100
+      lines:
+      - no auto-summary
+      - passive-interface default
+      - no passive-interface GigabitEthernet0/0/0
+      - no passive-interface Serial0/1/0
+      - network 10.0.12.1 0.0.0.0
+      - network 10.0.13.1 0.0.0.0
+      - network 10.1.0.1 0.0.0.0
+      - network 10.1.1.1 0.0.0.0
+      - network 10.1.2.1 0.0.0.0
+      - network 192.168.10.0 0.0.0.255
+      - network 192.168.20.0 0.0.0.255
+- name: Configure EIGRP
+  hosts: R2
+  gather_facts: false
+  tasks:
+  - name: Configure loopback 0
+    cisco.ios.ios_config:
+      parents: interface Loopback0
+      lines:
+      - description EIGRP loopback
+      - ip address 10.2.0.1 255.255.255.255
+  - name: Configure loopback 1
+    cisco.ios.ios_config:
+      parents: interface Loopback1
+      lines:
+      - description EIGRP loopback
+      - ip address 10.2.1.1 255.255.255.255
+  - name: Configure loopback 2
+    cisco.ios.ios_config:
+      parents: interface Loopback2
+      lines:
+      - description EIGRP loopback
+      - ip address 10.2.2.1 255.255.255.255
+  - name: Configure EIGRP AS 100
+    cisco.ios.ios_config:
+      parents: router eigrp 100
+      lines:
+      - no auto-summary
+      - passive-interface default
+      - no passive-interface GigabitEthernet0/0/0
+      - no passive-interface GigabitEthernet0/0/1
+      - network 10.0.12.2 0.0.0.0
+      - network 10.0.23.2 0.0.0.0
+      - network 10.2.0.1 0.0.0.0
+      - network 10.2.1.1 0.0.0.0
+      - network 10.2.2.1 0.0.0.0
+- name: Configure EIGRP
+  hosts: R3
+  gather_facts: false
+  tasks:
+  - name: Configure loopback 0
+    cisco.ios.ios_config:
+      parents: interface Loopback0
+      lines:
+      - description EIGRP loopback
+      - ip address 10.3.0.1 255.255.255.255
+  - name: Configure loopback 1
+    cisco.ios.ios_config:
+      parents: interface Loopback1
+      lines:
+      - description EIGRP loopback
+      - ip address 10.3.1.1 255.255.255.255
+  - name: Configure loopback 2
+    cisco.ios.ios_config:
+      parents: interface Loopback2
+      lines:
+      - description EIGRP loopback
+      - ip address 10.3.2.1 255.255.255.255
+  - name: Configure EIGRP AS 100
+    cisco.ios.ios_config:
+      parents: router eigrp 100
+      lines:
+      - no auto-summary
+      - passive-interface default
+      - no passive-interface GigabitEthernet0/0/0
+      - no passive-interface Serial0/1/0
+      - network 10.0.23.1 0.0.0.0
+      - network 10.0.13.2 0.0.0.0
+      - network 10.3.0.1 0.0.0.0
+      - network 10.3.1.1 0.0.0.0
+      - network 10.3.2.1 0.0.0.0
+      - network 192.168.10.0 0.0.0.255
+      - network 192.168.20.0 0.0.0.255
