@@ -1,3 +1,4 @@
+import os, sys
 from mcp.server.mcpserver import MCPServer
 from netmiko import ConnectHandler
 
@@ -10,8 +11,13 @@ DEVICES = {
     "SW1": {"host": "192.168.0.21"},
     "SW2": {"host": "192.168.0.22"},
 }
+# The device password comes from the NET_PASSWORD environment variable,
+# which network_app.py passes in; it is never stored in the repo.
+PASSWORD = os.environ.get("NET_PASSWORD")
+if not PASSWORD:
+    sys.exit("NET_PASSWORD is not set.")
 CREDS = {"device_type": "cisco_ios", "username": "admin",
-         "password": "admin", "secret": "admin"}
+         "password": PASSWORD, "secret": PASSWORD}
 
 def _connect(device):
     return ConnectHandler(host=DEVICES[device]["host"], **CREDS)
@@ -24,7 +30,7 @@ def list_devices() -> str:
 
 @mcp.tool()
 def run_show_command(device: str, command: str) -> str:
-    """Run a 'show' command on a device (R1, R2, SW1) and return its output."""
+    """Run a 'show' command on a device (R1, R2, R3, SW1, SW2) and return its output."""
     if device not in DEVICES:
         return f"Unknown device '{device}'."
     if not command.strip().startswith("show"):
