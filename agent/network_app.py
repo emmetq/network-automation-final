@@ -1,8 +1,8 @@
-import asyncio, sys
+import asyncio, os, sys
 import streamlit as st
 import traceback
 from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+from mcp.client.stdio import stdio_client, get_default_environment
 from anthropic import Anthropic
 from netmiko import ConnectHandler
 
@@ -15,25 +15,61 @@ DEVICES = {
     "SW1": {"host": "192.168.0.21"},
     "SW2": {"host": "192.168.0.22"},
 }
+# The device password comes from the NET_PASSWORD environment variable,
+# so it is never stored in the repo.
+PASSWORD = os.environ.get("NET_PASSWORD")
+if not PASSWORD:
+    st.error("NET_PASSWORD is not set. Run `read -s NET_PASSWORD && export "
+             "NET_PASSWORD` before starting the app.")
+    st.stop()
 CREDS = {"device_type": "cisco_ios", "username": "admin",
-         "password": "admin", "secret": "admin"}
+         "password": PASSWORD, "secret": PASSWORD}
 
-SYSTEM = (
-    "You inspect and configure a small Cisco lab (routers R1 and R2, switch "
-    "SW1) from plain-English requests. The devices run classic IOS on CML; "
-    "interfaces are named like Ethernet0/0. To change a device, call "
-    "configure(device, config) with the exact IOS commands (no 'configure "
-    "terminal'). To read state, use run_show_command with a 'show' command. "
-    "After a change, verify it with a show command. Be precise with interface "
-    "names and subnet masks."
-)
+SYSTEM = """\
+You inspect and configure a physical Cisco lab pod from plain-English requests.
+All five devices run IOS XE. Refer to them by these names in tool calls:
+
+- R1, R2, R3: ISR 4331 routers (mgmt 192.168.0.11, .12, .13)
+- SW1, SW2: Catalyst 3650 switches (mgmt 192.168.0.21, .22)
+
+Router triangle, EIGRP AS 100 (every router should have two EIGRP neighbors):
+- R1 Gi0/0/0 10.0.12.1/30 <-> R2 Gi0/0/0 10.0.12.2/30
+- R2 Gi0/0/1 10.0.23.2/30 <-> R3 Gi0/0/0 10.0.23.1/30
+- R1 Serial0/1/0 10.0.13.1/30 <-> R3 Serial0/1/0 10.0.13.2/30
+- Each router has Loopback0-2 at 10.<n>.0.1, 10.<n>.1.1, 10.<n>.2.1 /32, where
+  n is the router number (R1 = 10.1.x.1). All are advertised into EIGRP.
+
+Switching:
+- VLAN 10 DATA (192.168.10.0/24) and VLAN 20 VOICE (192.168.20.0/24) exist on
+  both switches.
+- SW1 and SW2 are joined by an LACP EtherChannel trunk, Port-channel1
+  (members Gi1/0/21-24), allowing VLANs 10 and 20.
+- SW1 Gi1/0/1 trunks to R1 Gi0/0/1; SW2 Gi1/0/1 trunks to R3 Gi0/0/1.
+- R1 and R3 route between the VLANs with subinterfaces Gi0/0/1.10 and
+  Gi0/0/1.20 (R1 .2, R3 .3) and run HSRP with virtual gateways
+  192.168.10.1 and 192.168.20.1. R1 is active for VLAN 10 and R3 for VLAN 20.
+- SW1 has RESTCONF enabled and a Loopback1 at 10.4.1.1/32.
+
+All devices use NTP server 216.239.35.0 and logging buffered 16384.
+
+To read state, call run_show_command with a 'show' command. To change a
+device, call configure(device, config) with the exact IOS commands (no
+'configure terminal'), then verify the change with a show command. Be precise
+with interface names and subnet masks. When asked to audit the pod, compare
+what the devices report against the design above and clearly list anything
+that does not match.
+"""
 
 # ---------------- Page 1: the agent ----------------
 async def run_agent(question):
     """Run the agent once; return (steps, answer). steps = (tool, args, output)."""
     steps = []
+    # The MCP server only inherits a few safe variables by default,
+    # so pass the device password to it explicitly.
     params = StdioServerParameters(command=sys.executable,
-                                   args=["net_mcp_server.py"])
+                                   args=["net_mcp_server.py"],
+                                   env={**get_default_environment(),
+                                        "NET_PASSWORD": PASSWORD})
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
@@ -44,7 +80,7 @@ async def run_agent(question):
             messages = [{"role": "user", "content": question}]
             answer = ""
             while True:
-                resp = client.messages.create(model=MODEL, max_tokens=1024,
+                resp = client.messages.create(model=MODEL, max_tokens=4096,
                                                system=SYSTEM, messages=messages,
                                                tools=tools)
                 if resp.stop_reason != "tool_use":
@@ -65,9 +101,9 @@ async def run_agent(question):
 
 def show_agent():
     st.title("Network Agent")
-    st.write("Ask the agent to inspect or configure the lab (R1, R2, SW1) in plain English.")
+    st.write("Ask the agent to inspect or configure the pod (R1, R2, R3, SW1, SW2) in plain English.")
     question = st.text_input("What do you want to do?",
-                             placeholder="Give R2 a loopback 22 with IP 10.0.0.22/32")
+                             placeholder="Confirm EIGRP has two neighbors on each of R1, R2, and R3")
     if st.button("Run") and question:
         with st.spinner("The agent is working..."):
             try:
@@ -80,7 +116,8 @@ def show_agent():
             st.subheader("What the agent did")
             for name, args, output in steps:
                 st.write(f"Called `{name}` with `{args}`")
-                # TODO (your turn): show the device output in an expander here
+                with st.expander("Device output"):
+                    st.code(output)
         st.subheader("Answer")
         st.write(answer)
 
