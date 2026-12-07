@@ -6,7 +6,7 @@
 
 ## Project Description
 
-This project automates a physical lab pod of three Cisco ISR 4331 routers and two Catalyst 3650 switches from an Ubuntu control node running under WSL on Windows. Six numbered Ansible playbooks take the pod from basic reachability to a working network. They configure hostnames and addressing, EIGRP AS 100 across the router triangle, VLANs with an LACP EtherChannel trunk and HSRP gateways, NTP and logging, and finally back up every device's configuration. RESTCONF is used to read and change a switch through its API. A Dockerized config pipeline, run by GitHub Actions on every push, checks the network intent in `devices.yml` and fails the build on a duplicate or invalid IP address. As extra credit, an MCP-based AI agent with a Streamlit front end audits the live pod in plain English.
+This project automates a physical lab pod of three Cisco ISR 4331 routers and two Catalyst 3650 switches from an Ubuntu control node running under WSL on Windows. Six numbered Ansible playbooks take the pod from basic reachability to a working network. They configure hostnames and addressing, EIGRP AS 100 across the router triangle, VLANs with an LACP EtherChannel trunk and HSRP gateways, NTP and logging, and finally back up every device's configuration. RESTCONF is used to read and change a switch through its API. A Dockerized config pipeline, run by GitHub Actions on every push, checks the network intent in `devices.yml` and fails the build on a duplicate or invalid IP address. An MCP-based AI agent with a Streamlit front end audits the live pod in plain English.
 
 ## Topology
 
