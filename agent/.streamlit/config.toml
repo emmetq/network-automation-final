@@ -1,0 +1,27 @@
+# Theme for network_app.py. Streamlit reads this file from the folder it is
+# started in, so run the app from agent/ (as the README shows).
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#0891b2"
+backgroundColor = "#0b1220"
+secondaryBackgroundColor = "#131c2e"
+textColor = "#e2e8f0"
+linkColor = "#22d3ee"
+borderColor = "#24324d"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+font = "sans-serif"
+codeFont = "monospace"
+codeBackgroundColor = "#0f172a"
+# Status colors: used only for device and interface state, always with a label.
+greenColor = "#0aac23"
+redColor = "#dc3c3d"
+yellowColor = "#fbb315"
+
+[theme.sidebar]
+backgroundColor = "#0e1626"
+secondaryBackgroundColor = "#16213a"
