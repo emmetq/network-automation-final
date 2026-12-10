@@ -6,7 +6,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Install tools
         run: |
           python3 -m pip install -r config-pipeline/requirements.txt
@@ -17,7 +17,7 @@ jobs:
           python3 generate.py
 
       - name: Upload the generated configs
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: device-configs
           path: config-pipeline/configs
@@ -27,7 +27,7 @@ jobs:
     env:
       ANSIBLE_ASK_PASS: "False"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
