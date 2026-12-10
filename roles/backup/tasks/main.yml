@@ -1,0 +1,11 @@
+---
+- name: Save running configuration to startup
+  cisco.ios.ios_config:
+    save_when: modified
+
+- name: Back up running configuration
+  cisco.ios.ios_config:
+    backup: true
+    backup_options:
+      dir_path: "{{ backup_dir }}"
+      filename: "{{ inventory_hostname }}.cfg"

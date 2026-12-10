@@ -1,0 +1,18 @@
+---
+- name: Configure loopbacks
+  cisco.ios.ios_config:
+    parents: interface {{ item.name }}
+    lines:
+      - description {{ eigrp_loopback_description }}
+      - ip address {{ item.ipv4 }}
+  loop: "{{ eigrp_loopbacks }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Configure EIGRP AS {{ eigrp_as }}
+  cisco.ios.ios_config:
+    parents: router eigrp {{ eigrp_as }}
+    lines: >-
+      {{ ['no auto-summary', 'passive-interface default']
+         + (eigrp_active_interfaces | map('regex_replace', '^', 'no passive-interface ') | list)
+         + (eigrp_networks | map('regex_replace', '^', 'network ') | list) }}

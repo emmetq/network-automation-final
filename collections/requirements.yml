@@ -1,0 +1,9 @@
+---
+# Already bundled with the pinned "ansible" pip package; listed so the
+# project also works with ansible-core alone:
+#   ansible-galaxy collection install -r collections/requirements.yml
+collections:
+  - name: cisco.ios
+    version: ">=11.0.0"
+  - name: ansible.netcommon
+    version: ">=8.0.0"

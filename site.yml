@@ -1,0 +1,55 @@
+---
+# Builds the whole pod, in dependency order:
+#   ansible-playbook site.yml
+# Run one stage with its tag (connectivity is always checked first):
+#   ansible-playbook site.yml --tags eigrp
+
+- name: Verify connectivity to all devices
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true  # stop before touching any device if one is unreachable
+  roles:
+    - role: connectivity
+      tags: [connectivity, always]
+
+- name: Configure hostnames, banners and links
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: base
+      tags: [base]
+
+- name: Configure EIGRP
+  hosts: routers
+  gather_facts: false
+  roles:
+    - role: eigrp
+      tags: [eigrp]
+
+- name: Configure VLANs and LACP trunks
+  hosts: switches
+  gather_facts: false
+  roles:
+    - role: vlan
+      tags: [vlan]
+
+- name: Configure router-on-a-stick gateways and HSRP
+  hosts: routers
+  gather_facts: false
+  roles:
+    - role: hsrp
+      tags: [hsrp, vlan]
+
+- name: Configure network services
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: services
+      tags: [services]
+
+- name: Back up running configurations
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: backup
+      tags: [backup]

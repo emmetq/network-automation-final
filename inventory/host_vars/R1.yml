@@ -1,0 +1,43 @@
+---
+base_interfaces:
+  - name: GigabitEthernet0/0/0
+    description: Link to R2
+    ipv4: 10.0.12.1 255.255.255.252
+    enabled: true
+  - name: Serial0/1/0
+    description: Link to R3
+    ipv4: 10.0.13.1 255.255.255.252
+    enabled: true
+  - name: GigabitEthernet0/0/1
+    description: Trunk to SW1
+    enabled: true
+
+eigrp_loopbacks:
+  - name: Loopback0
+    ipv4: 10.1.0.1 255.255.255.255
+  - name: Loopback1
+    ipv4: 10.1.1.1 255.255.255.255
+  - name: Loopback2
+    ipv4: 10.1.2.1 255.255.255.255
+eigrp_active_interfaces:
+  - GigabitEthernet0/0/0
+  - Serial0/1/0
+eigrp_networks:
+  - 10.0.12.1 0.0.0.0
+  - 10.0.13.1 0.0.0.0
+  - 10.1.0.1 0.0.0.0
+  - 10.1.1.1 0.0.0.0
+  - 10.1.2.1 0.0.0.0
+  - 192.168.10.0 0.0.0.255
+  - 192.168.20.0 0.0.0.255
+
+hsrp_trunk_interface: GigabitEthernet0/0/1
+hsrp_gateways:
+  - vlan: 10
+    ipv4: 192.168.10.2 255.255.255.0
+    virtual_ip: 192.168.10.1
+    priority: 110
+  - vlan: 20
+    ipv4: 192.168.20.2 255.255.255.0
+    virtual_ip: 192.168.20.1
+    priority: 100

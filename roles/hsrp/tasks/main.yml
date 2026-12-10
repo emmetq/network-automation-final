@@ -1,0 +1,14 @@
+---
+- name: Configure VLAN gateway subinterfaces with HSRP
+  cisco.ios.ios_config:
+    parents: interface {{ hsrp_trunk_interface }}.{{ item.vlan }}
+    lines:
+      - description VLAN {{ item.vlan }} gateway
+      - encapsulation dot1Q {{ item.vlan }}
+      - ip address {{ item.ipv4 }}
+      - standby {{ item.vlan }} ip {{ item.virtual_ip }}
+      - standby {{ item.vlan }} priority {{ item.priority }}
+      - standby {{ item.vlan }} preempt
+  loop: "{{ hsrp_gateways }}"
+  loop_control:
+    label: VLAN {{ item.vlan }}

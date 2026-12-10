@@ -1,0 +1,27 @@
+---
+base_interfaces:
+  - name: GigabitEthernet0/0/0
+    description: Link to R1
+    ipv4: 10.0.12.2 255.255.255.252
+    enabled: true
+  - name: GigabitEthernet0/0/1
+    description: Link to R3
+    ipv4: 10.0.23.2 255.255.255.252
+    enabled: true
+
+eigrp_loopbacks:
+  - name: Loopback0
+    ipv4: 10.2.0.1 255.255.255.255
+  - name: Loopback1
+    ipv4: 10.2.1.1 255.255.255.255
+  - name: Loopback2
+    ipv4: 10.2.2.1 255.255.255.255
+eigrp_active_interfaces:
+  - GigabitEthernet0/0/0
+  - GigabitEthernet0/0/1
+eigrp_networks:
+  - 10.0.12.2 0.0.0.0
+  - 10.0.23.2 0.0.0.0
+  - 10.2.0.1 0.0.0.0
+  - 10.2.1.1 0.0.0.0
+  - 10.2.2.1 0.0.0.0

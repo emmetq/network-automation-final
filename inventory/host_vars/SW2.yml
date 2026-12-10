@@ -1,0 +1,6 @@
+---
+base_interfaces:
+  - name: GigabitEthernet1/0/1
+    description: Trunk to R3
+  - name: range GigabitEthernet1/0/21 - 24
+    description: inter-switch EtherChannel member

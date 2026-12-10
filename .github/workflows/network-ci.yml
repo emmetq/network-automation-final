@@ -21,3 +21,25 @@ jobs:
         with:
           name: device-configs
           path: config-pipeline/configs
+
+  ansible-lint:
+    runs-on: ubuntu-latest
+    env:
+      ANSIBLE_ASK_PASS: "False"
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Ansible and ansible-lint
+        run: |
+          python3 -m pip install ansible==15.1.0 ansible-core==2.22.1 ansible-lint==26.11.1
+
+      - name: Syntax-check the playbook
+        run: |
+          ansible-playbook site.yml --syntax-check
+
+      - name: Lint playbook, roles and inventory
+        run: |
+          ansible-lint

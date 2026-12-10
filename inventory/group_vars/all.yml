@@ -1,0 +1,15 @@
+---
+# Connection settings for every device (formerly [all:vars] in inventory.ini).
+# The password is not stored here: ansible.cfg sets ask_pass = true.
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+ansible_user: admin
+ansible_network_cli_ssh_type: paramiko
+
+# base role
+base_login_banner: Authorized access only.
+
+# services role
+services_ntp_servers:
+  - 216.239.35.0  # time.google.com
+services_logging_buffer_size: 16384

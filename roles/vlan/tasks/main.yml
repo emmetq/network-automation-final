@@ -1,0 +1,38 @@
+---
+- name: Create VLANs
+  cisco.ios.ios_config:
+    parents: vlan {{ item.id }}
+    lines:
+      - name {{ item.name }}
+  loop: "{{ vlan_definitions }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.name }}"
+
+- name: Configure router trunk
+  cisco.ios.ios_config:
+    parents: interface {{ vlan_router_trunk }}
+    lines:
+      - switchport
+      - switchport mode trunk
+      - switchport trunk allowed vlan {{ vlan_trunk_allowed }}
+      - no shutdown
+
+- name: Configure port channel
+  cisco.ios.ios_config:
+    parents: interface Port-channel{{ vlan_port_channel.id }}
+    lines:
+      - description {{ vlan_port_channel.description }}
+      - switchport
+      - switchport mode trunk
+      - switchport trunk allowed vlan {{ vlan_trunk_allowed }}
+      - no shutdown
+
+- name: Configure LACP members
+  cisco.ios.ios_config:
+    parents: interface {{ vlan_port_channel.members }}
+    lines:
+      - switchport
+      - switchport mode trunk
+      - switchport trunk allowed vlan {{ vlan_trunk_allowed }}
+      - channel-group {{ vlan_port_channel.id }} mode {{ vlan_port_channel.lacp_mode }}
+      - no shutdown

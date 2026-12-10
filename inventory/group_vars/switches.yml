@@ -1,0 +1,14 @@
+---
+vlan_definitions:
+  - id: 10
+    name: DATA
+  - id: 20
+    name: VOICE
+
+vlan_router_trunk: GigabitEthernet1/0/1
+
+vlan_port_channel:
+  id: 1
+  description: Interswitch LACP trunk
+  members: range GigabitEthernet1/0/21 - 24
+  lacp_mode: active

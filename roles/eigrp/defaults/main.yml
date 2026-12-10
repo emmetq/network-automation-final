@@ -1,0 +1,12 @@
+---
+eigrp_as: 100
+
+# Loopbacks to create. Each item: name, ipv4 ("<address> <netmask>").
+eigrp_loopbacks: []
+eigrp_loopback_description: EIGRP loopback
+
+# Every interface is passive except these.
+eigrp_active_interfaces: []
+
+# "network" statements, as "<address> <wildcard>".
+eigrp_networks: []

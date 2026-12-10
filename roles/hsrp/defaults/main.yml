@@ -1,0 +1,11 @@
+---
+# Physical interface trunked to the switch; one subinterface is made per VLAN.
+hsrp_trunk_interface: GigabitEthernet0/0/1
+
+# Router-on-a-stick gateways. Each item:
+#   vlan:       VLAN ID (also the subinterface number and HSRP group)
+#   ipv4:       "<address> <netmask>" of this router on the VLAN
+#   virtual_ip: HSRP virtual gateway address
+#   priority:   HSRP priority
+# Hosts with no gateways skip this role.
+hsrp_gateways: []

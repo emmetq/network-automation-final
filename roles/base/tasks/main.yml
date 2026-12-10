@@ -1,0 +1,30 @@
+---
+- name: Set hostname
+  cisco.ios.ios_config:
+    lines:
+      - hostname {{ inventory_hostname }}
+
+- name: Set login banner
+  cisco.ios.ios_banner:
+    banner: login
+    text: "{{ base_login_banner }}"
+    state: present
+
+- name: Configure interface descriptions and addressing
+  cisco.ios.ios_config:
+    parents: interface {{ item.name }}
+    lines: >-
+      {{ ['description ' ~ item.description]
+         + (['ip address ' ~ item.ipv4] if item.ipv4 is defined else [])
+         + (['no shutdown'] if item.enabled | default(false) else []) }}
+  loop: "{{ base_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Enable RESTCONF
+  cisco.ios.ios_config:
+    lines:
+      - ip http authentication local
+      - ip http secure-server
+      - restconf
+  when: base_restconf_enabled | bool

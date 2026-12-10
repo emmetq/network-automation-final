@@ -1,0 +1,7 @@
+---
+- name: Configure NTP and logging
+  cisco.ios.ios_config:
+    lines: >-
+      {{ (services_ntp_servers | map('regex_replace', '^', 'ntp server ') | list)
+         + ['logging buffered ' ~ services_logging_buffer_size] }}
+    save_when: modified

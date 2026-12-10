@@ -1,0 +1,9 @@
+---
+- name: Verify device connectivity
+  cisco.ios.ios_command:
+    commands:
+      - show version
+
+- name: Report successful connection
+  ansible.builtin.debug:
+    msg: Successfully connected to {{ inventory_hostname }}.

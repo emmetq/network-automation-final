@@ -1,0 +1,16 @@
+---
+# VLANs to create. Each item: id, name.
+vlan_definitions: []
+
+# VLANs allowed on every trunk; defaults to all defined VLANs.
+vlan_trunk_allowed: "{{ vlan_definitions | map(attribute='id') | join(',') }}"
+
+# Switch port trunked to the router.
+vlan_router_trunk: GigabitEthernet1/0/1
+
+# LACP EtherChannel between the switches.
+vlan_port_channel:
+  id: 1
+  description: Interswitch LACP trunk
+  members: range GigabitEthernet1/0/21 - 24
+  lacp_mode: active
