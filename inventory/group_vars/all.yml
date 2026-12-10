@@ -1,5 +1,5 @@
 ---
-# Connection settings for every device (formerly [all:vars] in inventory.ini).
+# Connection settings for every device
 # The password is not stored here: ansible.cfg sets ask_pass = true.
 ansible_connection: ansible.netcommon.network_cli
 ansible_network_os: cisco.ios.ios
