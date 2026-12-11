@@ -1,7 +1,9 @@
 ---
+# save_when: changed saves only if this task changed the config. Saving every
+# other unsaved change is left to the backup role at the end of site.yml.
 - name: Configure NTP and logging
   cisco.ios.ios_config:
     lines: >-
       {{ (services_ntp_servers | map('regex_replace', '^', 'ntp server ') | list)
          + ['logging buffered ' ~ services_logging_buffer_size] }}
-    save_when: modified
+    save_when: changed

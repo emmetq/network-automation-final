@@ -13,6 +13,6 @@
   cisco.ios.ios_config:
     parents: router eigrp {{ eigrp_as }}
     lines: >-
-      {{ ['no auto-summary', 'passive-interface default']
+      {{ ['passive-interface default']
          + (eigrp_active_interfaces | map('regex_replace', '^', 'no passive-interface ') | list)
          + (eigrp_networks | map('regex_replace', '^', 'network ') | list) }}

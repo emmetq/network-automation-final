@@ -2,10 +2,11 @@
 base_login_banner: Authorized access only.
 
 # Interfaces to describe/address. Each item:
-#   name:        interface name, or "range <interfaces>" for an interface range
+#   name:        interface name
 #   description: interface description (required)
 #   ipv4:        "<address> <netmask>" (optional)
-#   enabled:     true adds "no shutdown"; omit to leave admin state untouched
+#   enabled:     true makes sure the interface is not shut down; omit to leave
+#                its admin state untouched
 base_interfaces: []
 
 # Enable the HTTPS server and RESTCONF.

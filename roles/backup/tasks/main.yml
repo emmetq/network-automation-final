@@ -2,6 +2,7 @@
 - name: Save running configuration to startup
   cisco.ios.ios_config:
     save_when: modified
+    diff_ignore_lines: "{{ backup_save_ignore_lines }}"
 
 - name: Back up running configuration
   cisco.ios.ios_config:

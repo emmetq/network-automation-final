@@ -1,2 +1,12 @@
 ---
 backup_dir: "{{ playbook_dir }}/backups"
+
+# Lines left out when comparing running-config with startup-config before saving.
+# IOS XE shows certificates as hex in running-config but as nvram: file
+# references in startup-config, so devices with certificates (the switches'
+# SLA-TrustPoint and the HTTPS self-signed certificate) would never match and
+# would be saved, and reported as changed, on every run.
+backup_save_ignore_lines:
+  - 'certificate (ca|self-signed) '
+  - "[0-9A-F]{2,8}( [0-9A-F]{2,8})*$"
+  - quit$

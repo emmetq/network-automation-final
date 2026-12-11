@@ -6,6 +6,6 @@ hsrp_trunk_interface: GigabitEthernet0/0/1
 #   vlan:       VLAN ID (also the subinterface number and HSRP group)
 #   ipv4:       "<address> <netmask>" of this router on the VLAN
 #   virtual_ip: HSRP virtual gateway address
-#   priority:   HSRP priority
+#   priority:   HSRP priority (100, the IOS default, is not displayed and so is not sent)
 # Hosts with no gateways skip this role.
 hsrp_gateways: []

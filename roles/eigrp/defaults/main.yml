@@ -8,5 +8,6 @@ eigrp_loopback_description: EIGRP loopback
 # Every interface is passive except these.
 eigrp_active_interfaces: []
 
-# "network" statements, as "<address> <wildcard>".
+# "network" statements, written exactly as IOS displays them: "<address> <wildcard>",
+# or just "<network>" when the wildcard matches the classful mask (IOS omits it).
 eigrp_networks: []

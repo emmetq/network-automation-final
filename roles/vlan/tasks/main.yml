@@ -1,38 +1,42 @@
 ---
+# VLANs live in vlan.dat, not the running config, so ios_config can never see
+# them. ios_vlans reads "show vlan" instead.
 - name: Create VLANs
-  cisco.ios.ios_config:
-    parents: vlan {{ item.id }}
-    lines:
-      - name {{ item.name }}
-  loop: "{{ vlan_definitions }}"
-  loop_control:
-    label: "{{ item.id }} {{ item.name }}"
+  cisco.ios.ios_vlans:
+    config: "{{ vlan_definitions }}"
+    state: merged
 
 - name: Configure router trunk
   cisco.ios.ios_config:
     parents: interface {{ vlan_router_trunk }}
     lines:
-      - switchport
       - switchport mode trunk
       - switchport trunk allowed vlan {{ vlan_trunk_allowed }}
-      - no shutdown
 
 - name: Configure port channel
   cisco.ios.ios_config:
     parents: interface Port-channel{{ vlan_port_channel.id }}
     lines:
       - description {{ vlan_port_channel.description }}
-      - switchport
       - switchport mode trunk
       - switchport trunk allowed vlan {{ vlan_trunk_allowed }}
-      - no shutdown
 
 - name: Configure LACP members
   cisco.ios.ios_config:
-    parents: interface {{ vlan_port_channel.members }}
+    parents: interface {{ item }}
     lines:
-      - switchport
+      - description {{ vlan_port_channel.member_description }}
       - switchport mode trunk
       - switchport trunk allowed vlan {{ vlan_trunk_allowed }}
       - channel-group {{ vlan_port_channel.id }} mode {{ vlan_port_channel.lacp_mode }}
-      - no shutdown
+  loop: "{{ vlan_port_channel.members }}"
+
+# "no shutdown" never appears in the running config; ios_interfaces reads the
+# actual admin state instead.
+- name: Enable trunk and EtherChannel interfaces
+  cisco.ios.ios_interfaces:
+    config:
+      - name: "{{ item }}"
+        enabled: true
+    state: merged
+  loop: "{{ [vlan_router_trunk, 'Port-channel' ~ vlan_port_channel.id] + vlan_port_channel.members }}"

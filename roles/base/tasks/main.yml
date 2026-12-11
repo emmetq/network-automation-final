@@ -15,9 +15,20 @@
     parents: interface {{ item.name }}
     lines: >-
       {{ ['description ' ~ item.description]
-         + (['ip address ' ~ item.ipv4] if item.ipv4 is defined else [])
-         + (['no shutdown'] if item.enabled | default(false) else []) }}
+         + (['ip address ' ~ item.ipv4] if item.ipv4 is defined else []) }}
   loop: "{{ base_interfaces }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+# "no shutdown" never appears in the running config, so ios_config would send
+# it on every run. ios_interfaces reads the actual admin state instead.
+- name: Enable interfaces
+  cisco.ios.ios_interfaces:
+    config:
+      - name: "{{ item.name }}"
+        enabled: true
+    state: merged
+  loop: "{{ base_interfaces | selectattr('enabled', 'defined') | selectattr('enabled') | list }}"
   loop_control:
     label: "{{ item.name }}"
 

@@ -1,16 +1,18 @@
 ---
-# VLANs to create. Each item: id, name.
+# VLANs to create, in cisco.ios.ios_vlans format. Each item: vlan_id, name.
 vlan_definitions: []
 
 # VLANs allowed on every trunk; defaults to all defined VLANs.
-vlan_trunk_allowed: "{{ vlan_definitions | map(attribute='id') | join(',') }}"
+vlan_trunk_allowed: "{{ vlan_definitions | map(attribute='vlan_id') | join(',') }}"
 
 # Switch port trunked to the router.
 vlan_router_trunk: GigabitEthernet1/0/1
 
-# LACP EtherChannel between the switches.
+# LACP EtherChannel between the switches. Members are listed one by one:
+# IOS never shows "interface range" in the running config.
 vlan_port_channel:
   id: 1
   description: Interswitch LACP trunk
-  members: range GigabitEthernet1/0/21 - 24
+  member_description: inter-switch EtherChannel member
+  members: []
   lacp_mode: active
