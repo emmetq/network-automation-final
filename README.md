@@ -1,6 +1,6 @@
-# CNIT 381: Network Automation & Programmability - Fall 2026 Final Project
+# CNIT 381: Network Programmability & Automation  - Fall 2026 Final Project
 
-## Team
+## Author
 
 - Emmet Quint
 

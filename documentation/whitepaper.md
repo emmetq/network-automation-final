@@ -1,6 +1,6 @@
 # Automating a Physical Network Pod with Ansible, RESTCONF, CI/CD, and an AI Agent
 
-**CNIT 381: Network Automation & Programmability — Final Project, Fall 2026**
+**CNIT 381: Network Programmability &  Automation — Final Project, Fall 2026**
 **Author:** Emmet Quint
 
 ## Abstract
