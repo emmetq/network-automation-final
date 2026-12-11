@@ -73,8 +73,16 @@ def build_devices(hostvars):
 
 
 def wildcard_network(address, wildcard):
-    """EIGRP 'network <address> <wildcard>' -> ip_network, or None if malformed."""
+    """EIGRP 'network <address> [<wildcard>]' -> ip_network, or None if malformed.
+
+    With no wildcard, IOS uses the classful mask (and omits the wildcard when
+    displaying a statement whose wildcard equals it).
+    """
     try:
+        if not wildcard:
+            first_octet = int(ipaddress.IPv4Address(address)) >> 24
+            prefix = 8 if first_octet < 128 else 16 if first_octet < 192 else 24 if first_octet < 224 else None
+            return ipaddress.ip_network(f"{address}/{prefix}") if prefix else None
         bits = int(ipaddress.IPv4Address(wildcard))
         prefix = 32 - bits.bit_length()
         if bits != (1 << (32 - prefix)) - 1:  # wildcard must be contiguous
@@ -112,7 +120,7 @@ def validate(devices, hostvars):
         if len(hosts) != 2 or hosts[0] == hosts[1]:
             errors.append(f"link {network} has endpoints {hosts}; expected two different devices")
 
-    vlan_ids = {vlan["id"] for v in hostvars.values() for vlan in v.get("vlan_definitions", [])}
+    vlan_ids = {vlan["vlan_id"] for v in hostvars.values() for vlan in v.get("vlan_definitions", [])}
     hsrp_peers = defaultdict(list)     # vlan -> [(host, virtual_ip, priority)]
 
     for host, v in sorted(hostvars.items()):

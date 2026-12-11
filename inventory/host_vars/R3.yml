@@ -28,8 +28,8 @@ eigrp_networks:
   - 10.3.0.1 0.0.0.0
   - 10.3.1.1 0.0.0.0
   - 10.3.2.1 0.0.0.0
-  - 192.168.10.0 0.0.0.255
-  - 192.168.20.0 0.0.0.255
+  - 192.168.10.0  # classful /24: IOS omits the 0.0.0.255 wildcard
+  - 192.168.20.0
 
 hsrp_trunk_interface: GigabitEthernet0/0/1
 hsrp_gateways:

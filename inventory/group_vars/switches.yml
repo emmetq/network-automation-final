@@ -2,9 +2,9 @@
 mgmt_interface: GigabitEthernet0/0
 
 vlan_definitions:
-  - id: 10
+  - vlan_id: 10
     name: DATA
-  - id: 20
+  - vlan_id: 20
     name: VOICE
 
 vlan_router_trunk: GigabitEthernet1/0/1
@@ -12,5 +12,10 @@ vlan_router_trunk: GigabitEthernet1/0/1
 vlan_port_channel:
   id: 1
   description: Interswitch LACP trunk
-  members: range GigabitEthernet1/0/21 - 24
+  member_description: inter-switch EtherChannel member
+  members:
+    - GigabitEthernet1/0/21
+    - GigabitEthernet1/0/22
+    - GigabitEthernet1/0/23
+    - GigabitEthernet1/0/24
   lacp_mode: active
