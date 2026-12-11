@@ -2,7 +2,7 @@
 base_interfaces:
   - name: GigabitEthernet0/0/0
     description: Link to R2
-    ipv4: 10.0.12.2 255.255.255.252
+    ipv4: 10.0.12.1 255.255.255.252
     enabled: true
   - name: Serial0/1/0
     description: Link to R3
