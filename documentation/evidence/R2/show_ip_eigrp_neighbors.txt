@@ -1,0 +1,6 @@
+R2# show ip eigrp neighbors
+EIGRP-IPv4 Neighbors for AS(100)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+1   10.0.23.1               Gi0/0/1                  11 02:54:02    1   100  0  18
+0   10.0.12.1               Gi0/0/0                  14 02:54:02    1   100  0  29

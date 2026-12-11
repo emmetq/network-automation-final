@@ -1,0 +1,171 @@
+
+PLAY [Verify connectivity to all devices] **************************************
+
+TASK [connectivity : Verify device connectivity] *******************************
+ok: [R2]
+ok: [SW2]
+ok: [R3]
+ok: [SW1]
+ok: [R1]
+
+TASK [connectivity : Report successful connection] *****************************
+ok: [R1] => {
+    "msg": "Successfully connected to R1."
+}
+ok: [R2] => {
+    "msg": "Successfully connected to R2."
+}
+ok: [R3] => {
+    "msg": "Successfully connected to R3."
+}
+ok: [SW1] => {
+    "msg": "Successfully connected to SW1."
+}
+ok: [SW2] => {
+    "msg": "Successfully connected to SW2."
+}
+
+PLAY [Configure hostnames, banners and links] **********************************
+
+TASK [base : Set hostname] *****************************************************
+ok: [R3]
+ok: [R2]
+ok: [R1]
+ok: [SW1]
+ok: [SW2]
+
+TASK [base : Set login banner] *************************************************
+ok: [R2]
+ok: [R1]
+ok: [R3]
+ok: [SW2]
+ok: [SW1]
+
+TASK [base : Configure interface descriptions and addressing] ******************
+ok: [R1] => (item=GigabitEthernet0/0/0)
+ok: [R3] => (item=GigabitEthernet0/0/0)
+ok: [R2] => (item=GigabitEthernet0/0/0)
+ok: [R2] => (item=GigabitEthernet0/0/1)
+ok: [R3] => (item=Serial0/1/0)
+ok: [R1] => (item=Serial0/1/0)
+ok: [SW2] => (item=GigabitEthernet1/0/1)
+ok: [SW1] => (item=GigabitEthernet1/0/1)
+ok: [R3] => (item=GigabitEthernet0/0/1)
+ok: [R1] => (item=GigabitEthernet0/0/1)
+
+TASK [base : Enable interfaces] ************************************************
+skipping: [SW1]
+skipping: [SW2]
+ok: [R3] => (item=GigabitEthernet0/0/0)
+ok: [R2] => (item=GigabitEthernet0/0/0)
+ok: [R1] => (item=GigabitEthernet0/0/0)
+ok: [R2] => (item=GigabitEthernet0/0/1)
+ok: [R3] => (item=Serial0/1/0)
+ok: [R1] => (item=Serial0/1/0)
+ok: [R3] => (item=GigabitEthernet0/0/1)
+ok: [R1] => (item=GigabitEthernet0/0/1)
+
+TASK [base : Enable RESTCONF] **************************************************
+skipping: [R1]
+skipping: [R2]
+skipping: [R3]
+skipping: [SW2]
+ok: [SW1]
+
+PLAY [Configure EIGRP] *********************************************************
+
+TASK [eigrp : Configure loopbacks] *********************************************
+ok: [R2] => (item=Loopback0)
+ok: [R1] => (item=Loopback0)
+ok: [R3] => (item=Loopback0)
+ok: [R2] => (item=Loopback1)
+ok: [R1] => (item=Loopback1)
+ok: [R3] => (item=Loopback1)
+ok: [R2] => (item=Loopback2)
+ok: [R1] => (item=Loopback2)
+ok: [R3] => (item=Loopback2)
+
+TASK [eigrp : Configure EIGRP AS 100] ******************************************
+ok: [R2]
+ok: [R3]
+ok: [R1]
+
+PLAY [Configure VLANs and LACP trunks] *****************************************
+
+TASK [vlan : Create VLANs] *****************************************************
+ok: [SW2]
+ok: [SW1]
+
+TASK [vlan : Configure router trunk] *******************************************
+ok: [SW2]
+ok: [SW1]
+
+TASK [vlan : Configure port channel] *******************************************
+ok: [SW2]
+ok: [SW1]
+
+TASK [vlan : Configure LACP members] *******************************************
+ok: [SW2] => (item=GigabitEthernet1/0/21)
+ok: [SW1] => (item=GigabitEthernet1/0/21)
+ok: [SW2] => (item=GigabitEthernet1/0/22)
+ok: [SW1] => (item=GigabitEthernet1/0/22)
+ok: [SW2] => (item=GigabitEthernet1/0/23)
+ok: [SW1] => (item=GigabitEthernet1/0/23)
+ok: [SW2] => (item=GigabitEthernet1/0/24)
+ok: [SW1] => (item=GigabitEthernet1/0/24)
+
+TASK [vlan : Enable trunk and EtherChannel interfaces] *************************
+ok: [SW1] => (item=GigabitEthernet1/0/1)
+ok: [SW2] => (item=GigabitEthernet1/0/1)
+ok: [SW2] => (item=Port-channel1)
+ok: [SW1] => (item=Port-channel1)
+ok: [SW2] => (item=GigabitEthernet1/0/21)
+ok: [SW1] => (item=GigabitEthernet1/0/21)
+ok: [SW2] => (item=GigabitEthernet1/0/22)
+ok: [SW1] => (item=GigabitEthernet1/0/22)
+ok: [SW2] => (item=GigabitEthernet1/0/23)
+ok: [SW1] => (item=GigabitEthernet1/0/23)
+ok: [SW2] => (item=GigabitEthernet1/0/24)
+ok: [SW1] => (item=GigabitEthernet1/0/24)
+
+PLAY [Configure router-on-a-stick gateways and HSRP] ***************************
+
+TASK [hsrp : Configure VLAN gateway subinterfaces with HSRP] *******************
+skipping: [R2]
+ok: [R1] => (item=VLAN 10)
+ok: [R3] => (item=VLAN 10)
+ok: [R1] => (item=VLAN 20)
+ok: [R3] => (item=VLAN 20)
+
+PLAY [Configure network services] **********************************************
+
+TASK [services : Configure NTP and logging] ************************************
+ok: [R1]
+ok: [R3]
+ok: [R2]
+ok: [SW2]
+ok: [SW1]
+
+PLAY [Back up running configurations] ******************************************
+
+TASK [backup : Save running configuration to startup] **************************
+ok: [R3]
+ok: [R2]
+ok: [R1]
+ok: [SW2]
+ok: [SW1]
+
+TASK [backup : Back up running configuration] **********************************
+ok: [R3]
+ok: [R1]
+ok: [R2]
+ok: [SW2]
+ok: [SW1]
+
+PLAY RECAP *********************************************************************
+R1                         : ok=12   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+R2                         : ok=11   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+R3                         : ok=12   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+SW1                        : ok=14   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+SW2                        : ok=13   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

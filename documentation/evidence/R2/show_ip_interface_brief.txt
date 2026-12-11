@@ -1,0 +1,12 @@
+R2# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   10.0.12.2       YES manual up                    up      
+GigabitEthernet0/0/1   10.0.23.2       YES manual up                    up      
+GigabitEthernet0/0/2   unassigned      YES unset  down                  down    
+Serial0/1/0            unassigned      YES unset  down                  down    
+Serial0/1/1            unassigned      YES unset  down                  down    
+Service-Engine0/4/0    unassigned      YES unset  up                    up      
+GigabitEthernet0       192.168.0.12    YES manual up                    up      
+Loopback0              10.2.0.1        YES manual up                    up      
+Loopback1              10.2.1.1        YES manual up                    up      
+Loopback2              10.2.2.1        YES manual up                    up

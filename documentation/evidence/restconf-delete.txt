@@ -1,0 +1,2 @@
+<Response [204]>
+Loopback1 has been deleted from SW1.
