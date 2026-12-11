@@ -1,2 +1,3 @@
 ---
 eigrp_as: 100
+mgmt_interface: GigabitEthernet0

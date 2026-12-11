@@ -1,0 +1,7 @@
+# Only the config pipeline image is built from here; send it nothing else
+# (keeps .venv, .anthropic_key and backups out of the build context).
+*
+!config-pipeline/requirements.txt
+!config-pipeline/generate.py
+!config-pipeline/template.j2
+!inventory/

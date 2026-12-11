@@ -6,6 +6,10 @@ ansible_network_os: cisco.ios.ios
 ansible_user: admin
 ansible_network_cli_ssh_type: paramiko
 
+# Out-of-band management network (configured by hand at bootstrap; used by
+# the config pipeline, which validates this inventory).
+mgmt_netmask: 255.255.255.0
+
 # base role
 base_login_banner: Authorized access only.
 

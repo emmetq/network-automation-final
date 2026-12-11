@@ -4,4 +4,4 @@ __pycache__/
 .env
 .anthropic_key
 .vscode/
-project_requirements.pdf
+.ansible

@@ -1,4 +1,6 @@
 ---
+mgmt_interface: GigabitEthernet0/0
+
 vlan_definitions:
   - id: 10
     name: DATA

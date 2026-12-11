@@ -7,14 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install tools
-        run: |
-          python3 -m pip install -r config-pipeline/requirements.txt
 
-      - name: Generate and validate configs
+      - name: Build the config pipeline image
         run: |
-          cd config-pipeline
-          python3 generate.py
+          docker build -f config-pipeline/Dockerfile -t config-pipeline .
+
+      - name: Validate the Ansible inventory and generate configs
+        # Mount configs/ so the configs written inside the container land on the runner for upload.
+        run: |
+          docker run --rm -v "$PWD/config-pipeline/configs:/app/config-pipeline/configs" config-pipeline
 
       - name: Upload the generated configs
         uses: actions/upload-artifact@v7
